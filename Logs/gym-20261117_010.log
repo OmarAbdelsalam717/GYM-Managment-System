@@ -1,0 +1,31 @@
+2026-11-17 20:32:22.004 +02:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: https://localhost:7278
+2026-11-17 20:32:22.021 +02:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: http://localhost:5236
+2026-11-17 20:32:22.063 +02:00 [INF] [Microsoft.Hosting.Lifetime] Application started. Press Ctrl+C to shut down.
+2026-11-17 20:32:22.066 +02:00 [INF] [Microsoft.Hosting.Lifetime] Hosting environment: Development
+2026-11-17 20:32:22.068 +02:00 [INF] [Microsoft.Hosting.Lifetime] Content root path: D:\ASP.NET\GYM
+2026-11-17 20:32:23.584 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Account/Login responded 200 in 267.4185 ms
+2026-11-17 20:32:23.666 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/AuthStyle.css responded 304 in 20.5551 ms
+2026-11-17 20:32:34.060 +02:00 [INF] [GYM.Controllers.AccountController] Login attempt for email: admin@gym.com
+2026-11-17 20:32:34.429 +02:00 [INF] [GYM.Controllers.AccountController] User admin@gym.com logged in successfully.
+2026-11-17 20:32:34.438 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST / responded 302 in 486.6410 ms
+2026-11-17 20:32:34.819 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Home/Index responded 200 in 365.9266 ms
+2026-11-17 20:32:34.914 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 7.2728 ms
+2026-11-17 20:32:34.917 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 3.5049 ms
+2026-11-17 20:32:34.917 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/Theo Vance.jpg responded 304 in 2.2424 ms
+2026-11-17 20:32:34.929 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 15.6325 ms
+2026-11-17 20:32:34.932 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 1.5283 ms
+2026-11-17 20:32:34.934 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 3.5158 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/about p3.jpg responded 304 in 117.8730 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/about p1.jpg responded 304 in 125.2808 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/workout 1.jpg responded 304 in 116.8868 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/star.svg responded 304 in 133.6048 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/dumbbell.jpg responded 304 in 117.6094 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/workout 2.jpg responded 304 in 115.4240 ms
+2026-11-17 20:32:35.064 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/about p2.jpg responded 304 in 125.2821 ms
+2026-11-17 20:32:35.065 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/feature icon.jpg responded 304 in 118.2173 ms
+2026-11-17 20:32:35.075 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/workout 3.jpg responded 304 in 1.4116 ms
+2026-11-17 20:32:35.080 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/why us images.svg responded 304 in 1.4293 ms
+2026-11-17 20:32:35.083 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/facebook-f.jpg responded 304 in 1.0653 ms
+2026-11-17 20:32:35.087 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/twitter.jpg responded 304 in 1.6988 ms
+2026-11-17 20:32:35.092 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/mdi_whatsapp.jpg responded 304 in 2.0621 ms
+2026-11-17 20:42:54.587 +02:00 [INF] [] === Starting Gym Management System Web Application ===

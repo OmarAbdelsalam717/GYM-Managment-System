@@ -1,0 +1,7 @@
+2026-11-21 21:11:27.043 +02:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: https://localhost:7278
+2026-11-21 21:11:27.065 +02:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: http://localhost:5236
+2026-11-21 21:11:27.115 +02:00 [INF] [Microsoft.Hosting.Lifetime] Application started. Press Ctrl+C to shut down.
+2026-11-21 21:11:27.118 +02:00 [INF] [Microsoft.Hosting.Lifetime] Hosting environment: Development
+2026-11-21 21:11:27.120 +02:00 [INF] [Microsoft.Hosting.Lifetime] Content root path: D:\ASP.NET\GYM
+2026-11-21 21:11:30.308 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Account/Login responded 200 in 549.8961 ms
+2026-11-21 21:11:30.426 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/AuthStyle.css responded 304 in 25.1747 ms

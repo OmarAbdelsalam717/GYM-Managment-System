@@ -1,0 +1,326 @@
+@model HomeViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<div class="row align-items-center">
+    <div class="col-md-6 col-lg-7 col-12">
+        <div class="info mt-4">
+            <header class="text-black-alternative">
+                <h2 class="fw-bolder display-2 mb-4">
+                    Your body can
+                    <span class="text-primary-color">stand almost</span> anything
+                </h2>
+
+                <p class="mb-4 text-muted fs-5">
+                    It's your mind that needs convincing. Push past your limits, stay
+                    committed, and watch as your body transforms into a powerhouse of
+                    strength and resilience. Start your journey today!
+                </p>
+            </header>
+
+            <div class="stats-bar mb-4">
+                <div class="row g-0 mb-3">
+                    <div class="col-4">
+                        <div class="stat p-2">
+                            <span class="fw-bolder fs-4 d-block mb-1 text-primary-color">@Model.TotalMembers</span>
+                            <h3 class="fs-6 fw-normal text-muted mb-0">Total Members</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat p-2">
+                            <span class="fw-bolder fs-4 d-block mb-1 text-success">@Model.ActiveMembers</span>
+                            <h3 class="fs-6 fw-normal text-muted mb-0">Active Members</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat p-2">
+                            <span class="fw-bolder fs-4 d-block mb-1 text-primary-color">@Model.TrainersCount</span>
+                            <h3 class="fs-6 fw-normal text-muted mb-0">Trainers</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-0">
+                    <div class="col-4">
+                        <div class="stat p-2">
+                            <span class="fw-bolder fs-4 d-block mb-1 text-info">@Model.UpcomingSessionsCount</span>
+                            <h3 class="fs-6 fw-normal text-muted mb-0">Upcoming Sessions</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat p-2">
+                            <span class="fw-bolder fs-4 d-block mb-1 text-warning">@Model.OngoingSessionsCount</span>
+                            <h3 class="fs-6 fw-normal text-muted mb-0">Ongoing Sessions</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat p-2">
+                            <span class="fw-bolder fs-4 d-block mb-1 text-secondary">@Model.CompletedSessionsCount</span>
+                            <h3 class="fs-6 fw-normal text-muted mb-0">Completed Sessions</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons my-4">
+                <a asp-controller="Member" asp-action="Index"
+                   class="get-started bg-primary-color text-white btn rounded-5 fw-medium px-4 py-2 me-3 border-2 border-primary-color text-decoration-none">
+                    Get Started
+                </a>
+
+                <a asp-controller="Session" asp-action="Index"
+                   class="explore-more border-primary-color btn rounded-5 fw-medium px-4 py-2 border-2 text-primary-color fw-medium text-decoration-none">
+                    Explore More
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5 col-12 order-first order-md-last text-center">
+        <div class="character d-md-block d-flex justify-content-center">
+            <img src="~/images/Theo Vance.jpg" alt="Theo Vance" class="img-fluid rounded-4 shadow" style="max-height: 520px;" />
+        </div>
+    </div>
+</div>
+
+<!-- Marquee Bar -->
+<div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center my-5 rounded-3">
+    <p class="py-0 my-0 overflow-hidden text-nowrap w-100">
+        outdoor &amp; online trainers
+        <img src="~/images/star.svg" alt="star icon" /> personal training
+        <img src="~/images/star.svg" alt="star icon" /> live classes
+        <img src="~/images/star.svg" alt="star icon" /> personal trainers
+        <img src="~/images/star.svg" alt="star icon" /> personal training
+    </p>
+</div>
+
+<!-- All Other Sections -->
+<main>
+    <!-- About Section -->
+    <section class="about my-5 text-black-alternative">
+        <div class="container px-0">
+            <div class="row g-5 justify-content-center align-items-center">
+                <div class="col-12 col-lg-6">
+                    <div class="characters position-relative" style="min-height: 380px;">
+                        <div class="image">
+                            <img src="~/images/about p1.jpg" alt="About Person 1" class="rounded-4 shadow" style="max-width: 60%;" />
+                        </div>
+
+                        <div class="image position-absolute d-none d-lg-block">
+                            <img src="~/images/about p2.jpg" alt="About Person 2" class="rounded-4 shadow" style="max-width: 55%;" />
+                        </div>
+
+                        <div class="image position-absolute d-none d-lg-block">
+                            <img src="~/images/about p3.jpg" alt="About Person 3" class="rounded-4 shadow" style="max-width: 50%;" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="title d-flex justify-content-start align-items-center gap-2 mb-2">
+                        <img src="~/images/dumbbell.jpg" alt="dumbbell icon" />
+                        <h2 class="text-primary-color fs-5 mb-0">About Us</h2>
+                    </div>
+
+                    <header>
+                        <p class="fw-bolder display-6 mb-4">
+                            EMPOWERING YOU TO ACHIEVE
+                            <span class="text-primary-color">YOUR FITNESS</span> GOALS
+                        </p>
+                        <p class="text text-muted">
+                            We believe fitness is more than just a workout—it's a lifestyle. With top-of-the-line facilities, certified trainers, and a supportive community, we're here to inspire and guide you every step of the way.
+                        </p>
+                    </header>
+
+                    <div class="features">
+                        <div class="row row-cols-1 row-cols-sm-2 gx-3 gy-4">
+                            <div class="feature">
+                                <div class="inner">
+                                    <div class="title d-flex gap-2 align-items-center">
+                                        <img src="~/images/feature icon.jpg" alt="icon" />
+                                        <h4 class="fw-bold fs-6 mb-0">Personal Trainer</h4>
+                                    </div>
+                                    <div class="info mt-2">
+                                        <p class="text-muted small mb-0">Achieve your fitness goals with guidance from our certified trainers.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature">
+                                <div class="inner">
+                                    <div class="title d-flex gap-2 align-items-center">
+                                        <img src="~/images/feature icon.jpg" alt="icon" />
+                                        <h4 class="fw-bold fs-6 mb-0">Group Classes</h4>
+                                    </div>
+                                    <div class="info mt-2">
+                                        <p class="text-muted small mb-0">Join energetic community sessions tailored for all fitness levels.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature">
+                                <div class="inner">
+                                    <div class="title d-flex gap-2 align-items-center">
+                                        <img src="~/images/feature icon.jpg" alt="icon" />
+                                        <h4 class="fw-bold fs-6 mb-0">Modern Equipment</h4>
+                                    </div>
+                                    <div class="info mt-2">
+                                        <p class="text-muted small mb-0">Train with industry-leading machinery for maximum performance.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="feature">
+                                <div class="inner">
+                                    <div class="title d-flex gap-2 align-items-center">
+                                        <img src="~/images/feature icon.jpg" alt="icon" />
+                                        <h4 class="fw-bold fs-6 mb-0">Health Tracking</h4>
+                                    </div>
+                                    <div class="info mt-2">
+                                        <p class="text-muted small mb-0">Track metrics and health profiles to monitor real progress.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a asp-controller="Plan" asp-action="Index" class="btn bg-primary-color rounded-pill text-white fw-medium px-4 py-2 mt-4 text-decoration-none">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Section -->
+    <section class="workout my-5">
+        <div class="container">
+            <div class="title">
+                <h2>WORKOUTS</h2>
+                <p class="text-white fw-bolder fs-2 mb-4">
+                    Transform Your Body with Our Dynamic Upcoming Workouts
+                </p>
+            </div>
+
+            <div class="row row-cols-md-3 row-cols-12 gy-4 gx-2 gx-md-4">
+                <div>
+                    <div class="card">
+                        <img src="~/images/workout 1.jpg" class="card-img-top" alt="Group Workout" />
+
+                        <footer class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+                            <h5 class="card-title text-black-alternative text-uppercase fw-bolder mb-0 fs-6">
+                                Group Workout
+                            </h5>
+                            <a asp-controller="Session" asp-action="Index" class="text-decoration-none">Explore</a>
+                        </footer>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <img src="~/images/workout 2.jpg" class="card-img-top" alt="Cardio & Strength" />
+
+                        <footer class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+                            <h5 class="card-title text-black-alternative text-uppercase fw-bolder mb-0 fs-6">
+                                Cardio &amp; Strength
+                            </h5>
+                            <a asp-controller="Session" asp-action="Index" class="text-decoration-none">Explore</a>
+                        </footer>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <img src="~/images/workout 3.jpg" class="card-img-top" alt="Personal Training" />
+
+                        <footer class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+                            <h5 class="card-title text-black-alternative text-uppercase fw-bolder mb-0 fs-6">
+                                Personal Training
+                            </h5>
+                            <a asp-controller="Trainer" asp-action="Index" class="text-decoration-none">Explore</a>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indicators">
+                <div class="indicator"></div>
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us my-5">
+        <div class="container px-0">
+            <div class="row row-cols-1 row-cols-lg-2 align-items-center">
+                <div class="info">
+                    <div>
+                        <div class="title d-flex justify-content-start align-items-start gap-2 mb-2">
+                            <img src="~/images/dumbbell.jpg" alt="dumbbell icon" />
+                            <h2 class="text-primary-color fs-5 mb-0">Why Us</h2>
+                        </div>
+
+                        <header>
+                            <p class="fw-bolder display-5 mb-4">
+                                Elevate fitness with<br />
+                                <span class="text-primary-color">the best</span> way possible
+                            </p>
+                            <p class="text text-muted">
+                                We believe fitness is more than just a workout—it's a lifestyle. With top-of-the-line facilities, certified trainers, and a supportive community, we're here to inspire and guide you every step of the way.
+                            </p>
+                        </header>
+
+                        <ul class="featutes list-unstyled mt-5">
+                            <li class="feature d-flex gap-4 align-items-center mb-4">
+                                <div class="count">01</div>
+                                <div class="text">
+                                    <h4 class="text-capitalize fw-bold fs-5 mb-1">
+                                        Personalized Fitness Plans
+                                    </h4>
+                                    <p class="fs-18 text-muted mb-0">
+                                        We tailor every workout to fit your unique goals and fitness level ensuring maximum progress.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="feature d-flex gap-4 align-items-center mb-4">
+                                <div class="count">02</div>
+                                <div class="text">
+                                    <h4 class="text-capitalize fw-bold fs-5 mb-1">
+                                        Certified Expert Trainers
+                                    </h4>
+                                    <p class="fs-18 text-muted mb-0">
+                                        Our elite coaches bring passion and proven methods to help you push past limits safely.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="feature d-flex gap-4 align-items-center">
+                                <div class="count">03</div>
+                                <div class="text">
+                                    <h4 class="text-capitalize fw-bold fs-5 mb-1">
+                                        Supportive Gym Community
+                                    </h4>
+                                    <p class="fs-18 text-muted mb-0">
+                                        Join an inspiring environment of members who encourage and celebrate every milestone.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="characters d-none d-lg-block text-center">
+                    <div class="images">
+                        <img src="~/images/why us images.svg" alt="characters" class="img-fluid" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

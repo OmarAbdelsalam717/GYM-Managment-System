@@ -1,0 +1,84 @@
+@model MemberViewModel
+
+@{
+    ViewData["Title"] = "Health Record Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4 overflow-hidden bg-white">
+                <div class="card-header bg-primary-color text-white text-center py-4">
+                    <i class="bi bi-heart-pulse-fill display-5 mb-2 d-block"></i>
+                    <h3 class="mb-1 fw-bold">Health Assessment Record</h3>
+                    <p class="text-white-50 mb-0">Member: <strong>@Model.Name</strong></p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100 rounded-3 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <div class="bg-primary-color rounded-circle me-2 text-white fw-bold d-flex align-items-center justify-content-center"
+                                         style="width: 40px; height: 40px;">
+                                        H
+                                    </div>
+                                    <h6 class="text-muted mb-0 fw-semibold">Height</h6>
+                                </div>
+                                <h3 class="text-primary-color mb-0 fw-bold">@Model.Height <small class="fs-6 text-muted">cm</small></h3>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100 rounded-3 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <div class="bg-primary-color rounded-circle me-2 text-white fw-bold d-flex align-items-center justify-content-center"
+                                         style="width: 40px; height: 40px;">
+                                        W
+                                    </div>
+                                    <h6 class="text-muted mb-0 fw-semibold">Weight</h6>
+                                </div>
+                                <h3 class="text-primary-color mb-0 fw-bold">@Model.Weight <small class="fs-6 text-muted">kg</small></h3>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100 rounded-3 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <div class="bg-danger rounded-circle me-2 text-white fw-bold d-flex align-items-center justify-content-center"
+                                         style="width: 40px; height: 40px;">
+                                        <i class="bi bi-droplet-fill"></i>
+                                    </div>
+                                    <h6 class="text-muted mb-0 fw-semibold">Blood Type</h6>
+                                </div>
+                                <h3 class="text-danger mb-0 fw-bold">@Model.BloodType</h3>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100 rounded-3 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    <div class="bg-info text-white rounded-circle me-2 fw-bold d-flex align-items-center justify-content-center"
+                                         style="width: 40px; height: 40px;">
+                                        <i class="bi bi-sticky-fill"></i>
+                                    </div>
+                                    <h6 class="text-muted mb-0 fw-semibold">Medical Note</h6>
+                                </div>
+                                <p class="text-dark mb-0 fw-medium">@(string.IsNullOrWhiteSpace(Model.Note) ? "None" : Model.Note)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between gap-3 mt-4 pt-3 border-top">
+                        <a asp-controller="Member" asp-action="Index" class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-arrow-left me-1"></i> Back to Members
+                        </a>
+                        <a asp-controller="Member" asp-action="MemberDetails" asp-route-id="@Model.Id" class="btn btn-primary bg-primary-color border-0 px-4">
+                            <i class="bi bi-person-badge me-1"></i> Member Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

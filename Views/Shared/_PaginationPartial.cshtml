@@ -1,0 +1,121 @@
+@model IPaginatedList
+
+@{
+    if (Model == null || Model.TotalCount == 0)
+    {
+        return;
+    }
+
+    var pageParam = ViewData["PageParamName"]?.ToString() ?? "pageNumber";
+    var action = ViewData["Action"]?.ToString() ?? ViewContext.RouteData.Values["action"]?.ToString();
+    var controller = ViewData["Controller"]?.ToString() ?? ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // Preserve existing query strings except the current pagination parameter
+    var baseRouteValues = new Dictionary<string, string>();
+    foreach (var key in Context.Request.Query.Keys)
+    {
+        if (!string.Equals(key, pageParam, StringComparison.OrdinalIgnoreCase))
+        {
+            baseRouteValues[key] = Context.Request.Query[key].ToString();
+        }
+    }
+
+    // Smart window for page numbers (shows 5 pages centered around current page)
+    int startPage = Math.Max(1, Model.PageIndex - 2);
+    int endPage = Math.Min(Model.TotalPages, Model.PageIndex + 2);
+
+    if (startPage > 1 && Model.PageIndex + 2 > Model.TotalPages)
+    {
+        startPage = Math.Max(1, Model.TotalPages - 4);
+    }
+    if (endPage < Model.TotalPages && Model.PageIndex - 2 < 1)
+    {
+        endPage = Math.Min(Model.TotalPages, 5);
+    }
+}
+
+<div class="daily-ui-pagination-container">
+    @if (Model.TotalPages >= 1)
+    {
+        <!-- 1. Top Numbers Pill: < 1 2 3 4 5 > -->
+        <div class="pagination-capsule">
+            <!-- Left Chevron Arrow -->
+            @if (Model.HasPreviousPage)
+            {
+                var prevRoute = new Dictionary<string, string>(baseRouteValues) { [pageParam] = (Model.PageIndex - 1).ToString() };
+                <a class="capsule-arrow" asp-controller="@controller" asp-action="@action" asp-all-route-data="prevRoute" aria-label="Previous">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            }
+            else
+            {
+                <span class="capsule-arrow disabled"><i class="bi bi-chevron-left"></i></span>
+            }
+
+            @if (startPage > 1)
+            {
+                var p1Route = new Dictionary<string, string>(baseRouteValues) { [pageParam] = "1" };
+                <a class="capsule-num" asp-controller="@controller" asp-action="@action" asp-all-route-data="p1Route">1</a>
+                if (startPage > 2)
+                {
+                    <span class="capsule-dots">...</span>
+                }
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                var pageNum = i;
+                var pageRoute = new Dictionary<string, string>(baseRouteValues) { [pageParam] = pageNum.ToString() };
+                if (i == Model.PageIndex)
+                {
+                    <span class="capsule-num active">@i</span>
+                }
+                else
+                {
+                    <a class="capsule-num" asp-controller="@controller" asp-action="@action" asp-all-route-data="pageRoute">@i</a>
+                }
+            }
+
+            @if (endPage < Model.TotalPages)
+            {
+                if (endPage < Model.TotalPages - 1)
+                {
+                    <span class="capsule-dots">...</span>
+                }
+                var pLastRoute = new Dictionary<string, string>(baseRouteValues) { [pageParam] = Model.TotalPages.ToString() };
+                <a class="capsule-num" asp-controller="@controller" asp-action="@action" asp-all-route-data="pLastRoute">@Model.TotalPages</a>
+            }
+
+            <!-- Right Chevron Arrow -->
+            @if (Model.HasNextPage)
+            {
+                var nextRoute = new Dictionary<string, string>(baseRouteValues) { [pageParam] = (Model.PageIndex + 1).ToString() };
+                <a class="capsule-arrow" asp-controller="@controller" asp-action="@action" asp-all-route-data="nextRoute" aria-label="Next">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            }
+            else
+            {
+                <span class="capsule-arrow disabled"><i class="bi bi-chevron-right"></i></span>
+            }
+        </div>
+
+        <!-- 2. Bottom Pill: Go to page ( 2 ) [ Go ] -->
+        <div class="goto-capsule">
+            <form method="get" asp-controller="@controller" asp-action="@action">
+                @foreach (var kvp in baseRouteValues)
+                {
+                    <input type="hidden" name="@kvp.Key" value="@kvp.Value" />
+                }
+                <span class="goto-text">Go to page</span>
+                <input type="number" name="@pageParam" min="1" max="@Model.TotalPages" value="@Model.PageIndex" class="goto-input" required />
+                <button type="submit" class="goto-btn">Go</button>
+            </form>
+        </div>
+    }
+
+    <!-- Summary Text -->
+    <div class="pagination-summary-text">
+        Showing <strong class="text-dark">@Model.StartItemNumber</strong> to <strong class="text-dark">@Model.EndItemNumber</strong> of <strong class="text-dark">@Model.TotalCount</strong> entries
+    </div>
+</div>

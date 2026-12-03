@@ -1,0 +1,123 @@
+2026-11-17 21:58:48.812 +02:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: https://localhost:7278
+2026-11-17 21:58:48.830 +02:00 [INF] [Microsoft.Hosting.Lifetime] Now listening on: http://localhost:5236
+2026-11-17 21:58:48.871 +02:00 [INF] [Microsoft.Hosting.Lifetime] Application started. Press Ctrl+C to shut down.
+2026-11-17 21:58:48.874 +02:00 [INF] [Microsoft.Hosting.Lifetime] Hosting environment: Development
+2026-11-17 21:58:48.879 +02:00 [INF] [Microsoft.Hosting.Lifetime] Content root path: D:\ASP.NET\GYM
+2026-11-17 21:58:50.104 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Account/Login responded 200 in 552.7148 ms
+2026-11-17 21:58:50.196 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/AuthStyle.css responded 200 in 39.5349 ms
+2026-11-17 21:58:55.367 +02:00 [INF] [GYM.Controllers.AccountController] Login attempt for email: admin@gym.com
+2026-11-17 21:58:55.532 +02:00 [INF] [GYM.Controllers.AccountController] User admin@gym.com logged in successfully.
+2026-11-17 21:58:55.541 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP POST / responded 302 in 280.7033 ms
+2026-11-17 21:58:55.845 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Home/Index responded 200 in 287.0812 ms
+2026-11-17 21:58:55.952 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 200 in 15.4638 ms
+2026-11-17 21:58:55.952 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 200 in 6.9328 ms
+2026-11-17 21:58:55.952 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/Theo Vance.jpg responded 200 in 6.5155 ms
+2026-11-17 21:58:55.955 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 11.0830 ms
+2026-11-17 21:58:55.964 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 2.8469 ms
+2026-11-17 21:58:55.964 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 200 in 3.2729 ms
+2026-11-17 21:58:56.000 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 36.6385 ms
+2026-11-17 21:58:56.103 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/dumbbell.jpg responded 200 in 118.7497 ms
+2026-11-17 21:58:56.103 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/star.svg responded 200 in 142.0955 ms
+2026-11-17 21:58:56.103 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/feature icon.jpg responded 200 in 118.7790 ms
+2026-11-17 21:58:56.103 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/about p2.jpg responded 200 in 122.8852 ms
+2026-11-17 21:58:56.103 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/about p3.jpg responded 200 in 119.1113 ms
+2026-11-17 21:58:56.104 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/workout 1.jpg responded 200 in 118.8861 ms
+2026-11-17 21:58:56.104 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/workout 2.jpg responded 200 in 94.9160 ms
+2026-11-17 21:58:56.105 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/about p1.jpg responded 200 in 129.4727 ms
+2026-11-17 21:58:56.117 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/workout 3.jpg responded 200 in 1.7581 ms
+2026-11-17 21:58:56.125 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/facebook-f.jpg responded 200 in 1.7721 ms
+2026-11-17 21:58:56.133 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/twitter.jpg responded 200 in 2.2030 ms
+2026-11-17 21:58:56.143 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/mdi_whatsapp.jpg responded 200 in 3.0116 ms
+2026-11-17 21:58:56.291 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/why us images.svg responded 200 in 171.8752 ms
+2026-11-17 21:58:59.281 +02:00 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-11-17 21:58:59.576 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 473.1603 ms
+2026-11-17 21:58:59.675 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 2.1122 ms
+2026-11-17 21:58:59.675 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 1.1163 ms
+2026-11-17 21:58:59.676 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 2.1919 ms
+2026-11-17 21:58:59.679 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/default-avatar.png responded 200 in 4.9418 ms
+2026-11-17 21:58:59.689 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.6752 ms
+2026-11-17 21:58:59.690 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/action dots.jpg responded 200 in 1.4237 ms
+2026-11-17 21:58:59.690 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/info 1.jpg responded 200 in 1.4187 ms
+2026-11-17 21:58:59.694 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 2.0311 ms
+2026-11-17 21:58:59.699 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/edit.jpg responded 200 in 1.4305 ms
+2026-11-17 21:58:59.699 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.2796 ms
+2026-11-17 21:58:59.704 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/x-circle 1.jpg responded 200 in 1.3528 ms
+2026-11-17 21:58:59.705 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/members/71fdf23a-542f-4510-99df-92a6f02688ff_Screenshot 2026-11-15 004234_cropped.jpg responded 200 in 2.1815 ms
+2026-11-17 21:58:59.716 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/members/7648ec05-6b4b-41be-9717-bb16123fceb1_Screenshot 2026-11-15 002723_cropped.jpg responded 200 in 9.9730 ms
+2026-11-17 21:59:02.676 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 35.0137 ms
+2026-11-17 21:59:05.418 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 11.7014 ms
+2026-11-17 21:59:07.843 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 37.9824 ms
+2026-11-17 21:59:08.688 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 10.9116 ms
+2026-11-17 21:59:09.442 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 8.7040 ms
+2026-11-17 21:59:10.544 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 9.5145 ms
+2026-11-17 21:59:10.902 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 13.5093 ms
+2026-11-17 21:59:11.268 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 8.1506 ms
+2026-11-17 21:59:11.807 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 6.5308 ms
+2026-11-17 21:59:13.841 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 9.6661 ms
+2026-11-17 21:59:17.644 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 10.0953 ms
+2026-11-17 21:59:18.460 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 7.5755 ms
+2026-11-17 21:59:28.475 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 53.7124 ms
+2026-11-17 21:59:32.572 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 7.1256 ms
+2026-11-17 21:59:33.960 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 9.5757 ms
+2026-11-17 21:59:34.750 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 7.4231 ms
+2026-11-17 21:59:37.339 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 18.3028 ms
+2026-11-17 21:59:38.774 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 10.1133 ms
+2026-11-17 21:59:41.368 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Member/Index responded 200 in 4.8476 ms
+2026-11-17 21:59:42.675 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Trainer/Index responded 200 in 103.2974 ms
+2026-11-17 21:59:42.764 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 1.0750 ms
+2026-11-17 21:59:42.764 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 0.7533 ms
+2026-11-17 21:59:42.766 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 1.6500 ms
+2026-11-17 21:59:42.768 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/trainers/2d46ef12-508c-4225-addf-8035cbbdee38_Screenshot 2026-11-15 005452_cropped.jpg responded 200 in 4.0035 ms
+2026-11-17 21:59:42.786 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/action dots.jpg responded 304 in 0.7222 ms
+2026-11-17 21:59:42.786 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.7397 ms
+2026-11-17 21:59:42.787 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 1.4326 ms
+2026-11-17 21:59:42.787 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.0552 ms
+2026-11-17 21:59:42.794 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/trainers/055b8322-35ba-474d-8401-10d04e76befd_Screenshot 2026-11-15 002617_cropped.jpg responded 200 in 11.9856 ms
+2026-11-17 21:59:42.794 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/trainers/0ac4bfff-89bc-4c16-9e64-0799d2887541_Screenshot 2026-11-15 002702_cropped.jpg responded 200 in 12.0811 ms
+2026-11-17 21:59:46.859 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Trainer/Index responded 200 in 16.6233 ms
+2026-11-17 21:59:48.434 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Trainer/Index responded 200 in 7.9419 ms
+2026-11-17 21:59:49.477 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Session/Index responded 200 in 205.0095 ms
+2026-11-17 21:59:49.569 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 0.8425 ms
+2026-11-17 21:59:49.570 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 0.4465 ms
+2026-11-17 21:59:49.570 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 1.3139 ms
+2026-11-17 21:59:49.569 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.4580 ms
+2026-11-17 21:59:49.584 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 1.3002 ms
+2026-11-17 21:59:49.584 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.2373 ms
+2026-11-17 21:59:50.646 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /Plan/Index responded 200 in 99.3259 ms
+2026-11-17 21:59:50.732 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 0.5504 ms
+2026-11-17 21:59:50.733 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 0.4206 ms
+2026-11-17 21:59:50.733 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.5130 ms
+2026-11-17 21:59:50.734 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 1.2737 ms
+2026-11-17 21:59:50.749 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 0.9964 ms
+2026-11-17 21:59:50.749 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 0.9572 ms
+2026-11-17 21:59:51.566 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /MemberPlan/Index responded 200 in 131.2118 ms
+2026-11-17 21:59:51.653 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 1.3440 ms
+2026-11-17 21:59:51.653 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 0.5163 ms
+2026-11-17 21:59:51.654 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 1.4930 ms
+2026-11-17 21:59:51.654 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.6357 ms
+2026-11-17 21:59:51.667 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 1.6632 ms
+2026-11-17 21:59:51.667 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.4869 ms
+2026-11-17 21:59:52.733 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /MemberSession/Index responded 200 in 109.6382 ms
+2026-11-17 21:59:52.824 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 0.5929 ms
+2026-11-17 21:59:52.825 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 0.4498 ms
+2026-11-17 21:59:52.825 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.5136 ms
+2026-11-17 21:59:52.826 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 1.6354 ms
+2026-11-17 21:59:52.842 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 1.5453 ms
+2026-11-17 21:59:52.842 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.5047 ms
+2026-11-17 21:59:54.166 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /MemberPlan/Index responded 200 in 31.0053 ms
+2026-11-17 21:59:54.263 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 0.5650 ms
+2026-11-17 21:59:54.265 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 0.4447 ms
+2026-11-17 21:59:54.265 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 1.0401 ms
+2026-11-17 21:59:54.266 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 1.5488 ms
+2026-11-17 21:59:54.274 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 1.0658 ms
+2026-11-17 21:59:54.274 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.0040 ms
+2026-11-17 21:59:55.450 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /MemberPlan/Create responded 200 in 87.2892 ms
+2026-11-17 21:59:55.533 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/bootstrap.min.css responded 304 in 0.7291 ms
+2026-11-17 21:59:55.585 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /images/logo.jpg responded 304 in 52.0586 ms
+2026-11-17 21:59:55.585 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/bootstrap.bundle.min.js responded 304 in 0.4225 ms
+2026-11-17 21:59:55.586 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /css/style.css responded 200 in 53.2425 ms
+2026-11-17 21:59:55.604 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/image-cropper.js responded 200 in 1.4354 ms
+2026-11-17 21:59:55.604 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /js/live-filter.js responded 200 in 1.4494 ms
+2026-11-17 21:59:55.604 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 200 in 1.3427 ms
+2026-11-17 21:59:55.604 +02:00 [INF] [Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 200 in 1.5720 ms
+2026-11-17 22:17:31.012 +02:00 [INF] [] === Starting Gym Management System Web Application ===

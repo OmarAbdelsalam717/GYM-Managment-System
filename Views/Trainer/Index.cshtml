@@ -1,0 +1,159 @@
+@model PaginatedList<TrainerViewModel>
+
+@{
+    ViewData["Title"] = "Our Trainers";
+}
+
+<div class="container">
+    <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
+        <div>
+            <h2 class="text-primary-color mb-0 fw-bold">Our Trainers</h2>
+            <p class="text-muted mb-0">Professional fitness instructors</p>
+        </div>
+        <a asp-controller="Trainer" asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-4 py-2">
+            <i class="bi bi-plus-lg me-1"></i> Add Trainer
+        </a>
+    </header>
+
+    <!-- Search, Filter & Sort Bar -->
+    <div class="card border-0 rounded-4 shadow-sm bg-white mb-4">
+        <div class="card-body p-3">
+            <form method="get" asp-action="Index" class="live-filter-form row g-2 align-items-center">
+                <div class="col-12 col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 rounded-start-pill text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="form-control bg-light border-start-0 rounded-end-pill" placeholder="Search by name, email, phone..." />
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <select name="specialty" class="form-select rounded-pill">
+                        <option value="">All Specialties</option>
+                        <option value="GeneralFitness" selected="@(ViewBag.Specialty == "GeneralFitness")">General Fitness</option>
+                        <option value="Yoga" selected="@(ViewBag.Specialty == "Yoga")">Yoga</option>
+                        <option value="Boxing" selected="@(ViewBag.Specialty == "Boxing")">Boxing</option>
+                        <option value="CrossFit" selected="@(ViewBag.Specialty == "CrossFit")">CrossFit</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <select name="gender" class="form-select rounded-pill">
+                        <option value="">All Genders</option>
+                        <option value="Male" selected="@(ViewBag.Gender == "Male")">Male</option>
+                        <option value="Female" selected="@(ViewBag.Gender == "Female")">Female</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <select name="sortBy" class="form-select rounded-pill">
+                        <option value="newest" selected="@(ViewBag.SortBy == "newest")">Newest Hired</option>
+                        <option value="oldest" selected="@(ViewBag.SortBy == "oldest")">Oldest Hired</option>
+                        <option value="name_asc" selected="@(ViewBag.SortBy == "name_asc")">Name (A - Z)</option>
+                        <option value="name_desc" selected="@(ViewBag.SortBy == "name_desc")">Name (Z - A)</option>
+                        <option value="specialty" selected="@(ViewBag.SortBy == "specialty")">Specialty (A - Z)</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary bg-primary-color border-0 rounded-pill px-3 flex-fill fw-medium">
+                        <i class="bi bi-funnel me-1"></i> Filter
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3" title="Reset Filters">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="liveDataContainer">
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive bg-white rounded-4 shadow-sm p-3" style="overflow: visible;">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Specialization</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var trainer in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    @{
+                                        string photoSrc = !string.IsNullOrEmpty(trainer.Photo)
+                                            ? (trainer.Photo.StartsWith("http") ? trainer.Photo : Url.Content($"~/images/trainers/{trainer.Photo}"))
+                                            : Url.Content("~/images/default-avatar.png");
+                                    }
+                                    <img src="@photoSrc" alt="@trainer.Name"
+                                         class="rounded-circle border border-2 border-primary-color object-fit-cover shadow-sm"
+                                         style="width: 42px; height: 42px;"
+                                         onerror="this.src='/images/default-avatar.png';" />
+                                    <strong class="text-dark">@trainer.Name</strong>
+                                </div>
+                            </td>
+                            <td class="text-muted">@trainer.Email</td>
+                            <td class="font-monospace">@trainer.Phone</td>
+                            <td>
+                                <span class="badge bg-primary-color text-white px-3 py-2">@trainer.Specialties</span>
+                            </td>
+                            <td class="action position-relative">
+                                <div class="dropdown">
+                                    <button class="btn btn-link p-0 border-0" type="button"
+                                            id="dropdownMenuButton-@trainer.Id" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                        <img src="~/images/action dots.jpg" alt="action icon" />
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3"
+                                        aria-labelledby="dropdownMenuButton-@trainer.Id">
+                                        <li>
+                                            <a asp-controller="Trainer" asp-action="Details" asp-route-id="@trainer.Id"
+                                               class="dropdown-item d-flex align-items-center gap-2 py-2">
+                                                <i class="bi bi-eye text-primary-color"></i>
+                                                <span>View Details</span>
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider my-1"></li>
+                                        <li>
+                                            <a asp-controller="Trainer" asp-action="Edit" asp-route-id="@trainer.Id"
+                                               class="dropdown-item d-flex align-items-center gap-2 py-2">
+                                                <i class="bi bi-pencil text-primary-color"></i>
+                                                <span>Edit Details</span>
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider my-1"></li>
+                                        <li>
+                                            <a asp-controller="Trainer" asp-action="Delete" asp-route-id="@trainer.Id"
+                                               class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger">
+                                                <i class="bi bi-trash"></i>
+                                                <span>Delete</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_PaginationPartial" model="Model" />
+    }
+    else
+    {
+        <div class="text-center py-5 bg-white rounded-4 shadow-sm mt-4">
+            <i class="bi bi-person-workspace display-1 text-muted"></i>
+            <h4 class="mt-3 text-muted">No Trainers Available</h4>
+            <p class="text-muted">Add your first trainer to get started</p>
+            <a asp-controller="Trainer" asp-action="Create" class="btn btn-fill px-4 py-2 mt-2">
+                + Add Trainer
+            </a>
+        </div>
+    }
+    </div>
+</div>

@@ -1,0 +1,80 @@
+@model MemberViewModel
+
+@{
+    ViewData["Title"] = "Edit Member";
+    string photoSrc = !string.IsNullOrEmpty(Model.Photo)
+        ? (Model.Photo.StartsWith("http") ? Model.Photo : Url.Content($"~/images/members/{Model.Photo}"))
+        : Url.Content("~/images/default-avatar.png");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card card-details border-0 p-4 shadow rounded-4 bg-white text-center position-relative">
+                <div class="text-center mt-3">
+                    <img src="@photoSrc" alt="@Model.Name" class="rounded-circle shadow object-fit-cover"
+                         style="width: 120px; height: 120px; border: 4px solid #fff; margin-top: -60px;"
+                         onerror="this.src='/images/default-avatar.png';" />
+                </div>
+                <div class="card-body">
+                    <h2 class="mb-1 text-primary-color fw-bold">@Model.Name</h2>
+                    <p class="text-muted small">Update member contact and address information</p>
+
+                    <form asp-controller="Member" asp-action="MemberEdit" method="post" class="mt-4 text-start">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="Name" />
+                        <input type="hidden" asp-for="Photo" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="Email" class="form-label fw-semibold small text-muted">Email Address <span class="text-danger">*</span></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Phone" class="form-label fw-semibold small text-muted">Phone Number <span class="text-danger">*</span></label>
+                                <input asp-for="Phone" class="form-control" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <label asp-for="BuildingNumber" class="form-label fw-semibold small text-muted">Building No. <span class="text-danger">*</span></label>
+                                <input asp-for="BuildingNumber" type="number" class="form-control" />
+                                <span asp-validation-for="BuildingNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <label asp-for="Street" class="form-label fw-semibold small text-muted">Street <span class="text-danger">*</span></label>
+                                <input asp-for="Street" class="form-control" />
+                                <span asp-validation-for="Street" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <label asp-for="City" class="form-label fw-semibold small text-muted">City <span class="text-danger">*</span></label>
+                                <input asp-for="City" class="form-control" />
+                                <span asp-validation-for="City" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-3 mt-4 pt-3 border-top">
+                            <a asp-controller="Member" asp-action="Index" class="btn btn-outline-secondary flex-fill">
+                                <i class="bi bi-arrow-left me-1"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary bg-primary-color border-0 flex-fill">
+                                <i class="bi bi-check-lg me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

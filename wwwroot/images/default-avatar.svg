@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Background -->
+  <rect width="500" height="500" fill="#9db4cb"/>
+  
+  <!-- Head circle -->
+  <circle cx="250" cy="140" r="110" fill="#2c5986"/>
+  
+  <!-- Body/Shoulders dome -->
+  <path d="M 50 475 C 50 310, 140 275, 250 275 C 360 275, 450 310, 450 475 L 450 500 L 50 500 Z" fill="#2c5986"/>
+</svg>

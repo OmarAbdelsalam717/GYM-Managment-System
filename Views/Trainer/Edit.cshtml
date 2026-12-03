@@ -1,0 +1,114 @@
+@model TrainerViewModel
+
+@{
+    ViewData["Title"] = "Edit Trainer";
+}
+
+<div class="container mt-4">
+    <header class="mb-4">
+        <h3 class="text-primary-color fw-bold">Edit Trainer</h3>
+        <p class="text-muted">Update trainer personal and professional information</p>
+    </header>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+                <div class="mb-4 pb-3 border-bottom">
+                    <small class="text-muted d-block mb-1">Editing Profile For</small>
+                    <h4 class="mb-0 text-dark fw-bold">@Model.Name</h4>
+                </div>
+
+                <form asp-controller="Trainer" asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="Name" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <!-- Personal Information -->
+                    <div class="section-header mb-3">
+                        <h5 class="text-primary fw-bold">Personal Information</h5>
+                        <hr class="mt-2">
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label fw-semibold">Phone <span class="text-danger">*</span></label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="BuildingNumber" class="form-label fw-semibold">Building Number <span class="text-danger">*</span></label>
+                            <input asp-for="BuildingNumber" type="number" class="form-control" />
+                            <span asp-validation-for="BuildingNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Street" class="form-label fw-semibold">Street <span class="text-danger">*</span></label>
+                            <input asp-for="Street" class="form-control" />
+                            <span asp-validation-for="Street" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="City" class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Professional Information -->
+                    <div class="section-header mb-3">
+                        <h5 class="text-primary fw-bold">Professional Information</h5>
+                        <hr class="mt-2">
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold d-block">
+                                Specialization <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="d-flex flex-wrap gap-4 mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="Specialties" value="GeneralFitness" id="specGeneral" />
+                                    <label class="form-check-label fw-medium" for="specGeneral">General Fitness</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="Specialties" value="Yoga" id="specYoga" />
+                                    <label class="form-check-label fw-medium" for="specYoga">Yoga</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="Specialties" value="Boxing" id="specBoxing" />
+                                    <label class="form-check-label fw-medium" for="specBoxing">Boxing</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" asp-for="Specialties" value="CrossFit" id="specCrossFit" />
+                                    <label class="form-check-label fw-medium" for="specCrossFit">CrossFit</label>
+                                </div>
+                            </div>
+                            <span asp-validation-for="Specialties" class="text-danger small d-block mt-1"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between gap-3 mt-4 pt-3 border-top">
+                        <a asp-controller="Trainer" asp-action="Index" class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-arrow-left me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary bg-primary-color border-0 px-4">
+                            <i class="bi bi-check-lg me-1"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

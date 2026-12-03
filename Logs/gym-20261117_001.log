@@ -1,0 +1,11 @@
+2026-11-17 00:30:09.117 +02:00 [FTL] [] Gym Management System application terminated unexpectedly!
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in d:\ASP.NET\GYM\Program.cs:line 95
+2026-11-17 00:30:09.133 +02:00 [INF] [] === Gym Management System Web Application shutting down ===
+2026-11-17 20:06:33.048 +02:00 [INF] [] === Starting Gym Management System Web Application ===

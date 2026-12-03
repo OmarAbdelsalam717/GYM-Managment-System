@@ -1,0 +1,129 @@
+@model MembershipViewModel
+
+@{
+    ViewData["Title"] = "Create New Membership";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow border-0 rounded-4 overflow-hidden bg-white">
+                <div class="card-header bg-primary-color text-white text-center py-4">
+                    <i class="bi bi-card-checklist display-5 mb-2 d-block"></i>
+                    <h4 class="mb-1 fw-bold">Enroll in Membership Plan</h4>
+                    <p class="text-white-50 mb-0 small">Assign an active plan to an eligible member</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="MemberId" class="form-label fw-semibold">Member <span class="text-danger">*</span></label>
+                            <select asp-for="MemberId" asp-items="@Model.AvailableMembers" class="form-select py-2">
+                                <option value="">-- Select Member --</option>
+                            </select>
+                            <span asp-validation-for="MemberId" class="text-danger small"></span>
+                            <small class="text-muted d-block mt-1">Only members without active memberships are shown.</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="PlanId" class="form-label fw-semibold">Membership Plan <span class="text-danger">*</span></label>
+                            <select asp-for="PlanId" asp-items="@Model.AvailablePlans" class="form-select py-2" id="planSelect">
+                                <option value="">-- Select Plan --</option>
+                            </select>
+                            <span asp-validation-for="PlanId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="StartDate" class="form-label fw-semibold">Membership Start Date <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-calendar3 text-primary-color"></i></span>
+                                <input asp-for="StartDate" type="date" class="form-control py-2" id="startDateInput"
+                                       value="@(Model.StartDate == DateTime.MinValue ? DateTime.Today.ToString("yyyy-MM-dd") : Model.StartDate.ToString("yyyy-MM-dd"))"
+                                       min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            </div>
+                            <span asp-validation-for="StartDate" class="text-danger small"></span>
+                            <small class="text-muted d-block mt-1">Choose today's date or select a future start date.</small>
+                        </div>
+
+                        <!-- Live Calculation Preview Card -->
+                        <div id="calculationPreview" class="alert alert-primary bg-primary-subtle border border-primary-subtle rounded-3 p-3 mb-4 d-none">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                                <strong class="text-primary">Membership Schedule Details</strong>
+                            </div>
+                            <div class="row g-2 text-dark">
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Duration:</span>
+                                    <span id="previewDuration" class="fw-bold">-</span>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted small d-block">Calculated End Date:</span>
+                                    <span id="previewEndDate" class="fw-bold text-success">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-3 mt-4 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left me-1"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary bg-primary-color border-0 px-4">
+                                <i class="bi bi-check-lg me-1"></i> Create Membership
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const planDurations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.PlanDurations ?? new Dictionary<int, int>()));
+            const planSelect = document.getElementById('planSelect');
+            const startDateInput = document.getElementById('startDateInput');
+            const previewBox = document.getElementById('calculationPreview');
+            const previewDuration = document.getElementById('previewDuration');
+            const previewEndDate = document.getElementById('previewEndDate');
+
+            function calculateEndDate() {
+                const planId = parseInt(planSelect.value);
+                const startDateStr = startDateInput.value;
+
+                if (planId && planDurations[planId] && startDateStr) {
+                    const durationDays = planDurations[planId];
+                    const parts = startDateStr.split('-');
+                    if (parts.length === 3) {
+                        const start = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                        const end = new Date(start);
+                        end.setDate(end.getDate() + durationDays);
+
+                        previewDuration.textContent = durationDays + ' Days';
+                        previewEndDate.textContent = end.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                        previewBox.classList.remove('d-none');
+                        return;
+                    }
+                }
+                previewBox.classList.add('d-none');
+            }
+
+            if (planSelect && startDateInput) {
+                planSelect.addEventListener('change', calculateEndDate);
+                startDateInput.addEventListener('change', calculateEndDate);
+                startDateInput.addEventListener('input', calculateEndDate);
+
+                // Calculate initially if values are already present
+                calculateEndDate();
+            }
+        });
+    </script>
+}

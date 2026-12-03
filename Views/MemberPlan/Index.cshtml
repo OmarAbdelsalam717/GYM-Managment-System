@@ -1,0 +1,151 @@
+@model PaginatedList<MembershipViewModel>
+
+@{
+    ViewData["Title"] = "Active Memberships";
+}
+
+<div class="container-fluid">
+    <header class="bg-primary text-white rounded-4 p-4 shadow-sm mt-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h2 class="mb-1 fw-bold">Active Memberships</h2>
+                <p class="mb-0 text-light opacity-75">Members with currently active subscription plans</p>
+            </div>
+            <div class="text-end">
+                <a asp-action="Create" class="btn btn-light fw-medium rounded-pill px-4 py-2">
+                    <i class="fas fa-plus me-1"></i> New Membership
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search, Filter & Sort Bar -->
+    <div class="card border-0 rounded-4 shadow-sm bg-white mb-4">
+        <div class="card-body p-3">
+            <form method="get" asp-action="Index" class="live-filter-form row g-2 align-items-center">
+                <div class="col-12 col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 rounded-start-pill text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="form-control bg-light border-start-0 rounded-end-pill" placeholder="Search by member, phone, plan..." />
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <select name="planId" class="form-select rounded-pill">
+                        <option value="">All Plans</option>
+                        @if (ViewBag.Plans != null)
+                        {
+                            foreach (var p in (IEnumerable<Plan>)ViewBag.Plans)
+                            {
+                                <option value="@p.Id" selected="@(ViewBag.PlanId == p.Id)">@p.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <select name="status" class="form-select rounded-pill">
+                        <option value="AllActive" selected="@(ViewBag.Status == "AllActive")">Active &amp; Upcoming</option>
+                        <option value="Active" selected="@(ViewBag.Status == "Active")">Active</option>
+                        <option value="Upcoming" selected="@(ViewBag.Status == "Upcoming")">Upcoming</option>
+                        <option value="Expired" selected="@(ViewBag.Status == "Expired")">Expired</option>
+                        <option value="All" selected="@(ViewBag.Status == "All")">All Status</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <select name="sortBy" class="form-select rounded-pill">
+                        <option value="newest" selected="@(ViewBag.SortBy == "newest")">Newest Start Date</option>
+                        <option value="oldest" selected="@(ViewBag.SortBy == "oldest")">Oldest Start Date</option>
+                        <option value="expiring_soon" selected="@(ViewBag.SortBy == "expiring_soon")">Expiring Soonest</option>
+                        <option value="expiring_latest" selected="@(ViewBag.SortBy == "expiring_latest")">Expiring Latest</option>
+                        <option value="name_asc" selected="@(ViewBag.SortBy == "name_asc")">Member Name (A-Z)</option>
+                        <option value="name_desc" selected="@(ViewBag.SortBy == "name_desc")">Member Name (Z-A)</option>
+                        <option value="plan_asc" selected="@(ViewBag.SortBy == "plan_asc")">Plan Name (A-Z)</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary bg-primary border-0 rounded-pill px-3 flex-fill fw-medium" title="Apply Filter">
+                        <i class="bi bi-funnel me-1"></i> Filter
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3" title="Reset Filters">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="liveDataContainer">
+        <div class="card border-0 rounded-4 shadow-sm bg-white">
+            <div class="card-body p-4">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Plan</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td><strong class="text-dark">@item.MemberName</strong></td>
+                                        <td><span class="badge bg-primary-subtle text-primary border px-3 py-2">@item.PlanName</span></td>
+                                        <td>@item.StartDate.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            <span class="fw-semibold @(item.Status == "Active" ? "text-success" : "text-muted")">
+                                                @item.EndDate.ToString("MMM dd, yyyy")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge @(item.Status == "Active" ? "bg-success-subtle text-success border border-success" : item.Status == "Upcoming" ? "bg-info-subtle text-info border border-info" : "bg-secondary-subtle text-secondary border") px-3 py-1">
+                                                @item.Status
+                                            </span>
+                                        </td>
+                                        <td>
+                                            @if (item.Status == "Active" || item.Status == "Upcoming")
+                                            {
+                                                <form asp-action="Cancel" method="post" class="m-0 d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@item.MemberId" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                            onclick="return confirm('Are you sure you want to cancel this membership?');">
+                                                        <i class="fas fa-times me-1"></i> Cancel
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">No action</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <partial name="_PaginationPartial" model="Model" />
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-person-workspace display-1 text-muted"></i>
+                        <h4 class="mt-3 text-muted">No Active Memberships Available</h4>
+                        <p class="text-muted">Create a membership subscription to get started.</p>
+                        <a asp-action="Create" class="btn btn-fill px-4 py-2 mt-2">
+                            + New Membership
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

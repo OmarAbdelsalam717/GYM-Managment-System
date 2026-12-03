@@ -1,0 +1,62 @@
+<!-- Image Crop & Adjustment Modal -->
+<div class="modal fade" id="imageCropModal" tabindex="-1" aria-labelledby="imageCropModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-primary-color text-white border-0 py-3">
+                <h5 class="modal-title fw-bold" id="imageCropModalLabel">
+                    <i class="bi bi-crop me-2"></i>Crop &amp; Adjust Profile Photo
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" id="cropModalCloseBtn"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-4 align-items-center">
+                    <!-- Left: Cropping Area -->
+                    <div class="col-12 col-md-8">
+                        <div class="img-container bg-dark rounded-3 overflow-hidden d-flex justify-content-center align-items-center" style="max-height: 400px; height: 380px;">
+                            <img id="cropperImage" src="" alt="Source" style="max-width: 100%; display: block;" />
+                        </div>
+                        <!-- Adjustment Controls -->
+                        <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnZoomIn" title="Zoom In">
+                                <i class="bi bi-zoom-in"></i> Zoom In
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnZoomOut" title="Zoom Out">
+                                <i class="bi bi-zoom-out"></i> Zoom Out
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnRotateLeft" title="Rotate Left">
+                                <i class="bi bi-arrow-counterclockwise"></i> Rotate
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnRotateRight" title="Rotate Right">
+                                <i class="bi bi-arrow-clockwise"></i> Rotate
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnResetCrop" title="Reset Frame">
+                                <i class="bi bi-arrow-repeat"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Right: Live Circular Preview -->
+                    <div class="col-12 col-md-4 text-center">
+                        <h6 class="fw-semibold text-muted mb-3">Result Preview</h6>
+                        <div class="d-flex justify-content-center mb-3">
+                            <div class="preview-box rounded-circle border border-3 border-primary-color shadow-sm overflow-hidden"
+                                 style="width: 140px; height: 140px;">
+                                <div class="img-preview" style="width: 140px; height: 140px; overflow: hidden;"></div>
+                            </div>
+                        </div>
+                        <small class="text-muted d-block">
+                            Move and scale the crop box to frame your avatar properly.
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-0 py-3">
+                <button type="button" class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal" id="btnCancelCrop">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-primary bg-primary-color border-0 px-4 rounded-pill fw-semibold" id="btnApplyCrop">
+                    <i class="bi bi-check-lg me-1"></i> Apply &amp; Crop
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
